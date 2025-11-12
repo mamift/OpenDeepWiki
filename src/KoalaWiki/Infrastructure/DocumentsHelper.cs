@@ -107,10 +107,10 @@ public class DocumentsHelper
             return 32768;
         }
 
-        if (model.StartsWith("o"))
-        {
-            return 65535;
-        }
+        //if (model.StartsWith("o"))
+        //{
+        //    return 65535;
+        //}
 
         if (model.StartsWith("MiniMax-M1", StringComparison.CurrentCultureIgnoreCase))
         {
@@ -122,31 +122,50 @@ public class DocumentsHelper
             return 32768;
         }
 
-        return model switch
+        switch (model)
         {
-            "deepseek-chat" => 8192,
-            "DeepSeek-V3" => 16384,
-            "QwQ-32B" => 8192,
-            "gpt-4.1-mini" => 32768,
-            "gpt-4.1" => 32768,
-            "gpt-4o" => 16384,
-            "o4-mini" => 32768,
-            "doubao-1-5-pro-256k-250115" => 256000,
-            "o3-mini" => 32768,
-            "Qwen/Qwen3-235B-A22B" => null,
-            "grok-3" => 65536,
-            "qwen2.5-coder-3b-instruct" => 65535,
-            "qwen3-235b-a22b" => 16384,
-            "claude-sonnet-4-20250514" => 63999,
-            "gemini-2.5-pro" => 32768,
-            "gemini-2.5-flash" => 32768,
-            "Qwen3-32B" => 32768,
-            "glm-4.5" => 32768,
-            "zai-org/glm-4.5" => 32768,
-            "glm-4.5v" => 32768,
-            "deepseek-r1:32b-qwen-distill-fp16" => 32768,
-            _ => null
-        };
+            case string s1 when s1.Contains("deepseek-chat", StringComparison.CurrentCultureIgnoreCase):
+                return 8192;
+            case string s2 when s2.Contains("DeepSeek-V3", StringComparison.CurrentCultureIgnoreCase):
+                return 16384;
+            case string s3 when s3.Contains("QwQ-32B", StringComparison.CurrentCultureIgnoreCase):
+                return 8192;
+            case string s4 when s4.Contains("gpt-4.1-mini", StringComparison.CurrentCultureIgnoreCase):
+            case string s5 when s5.Contains("gpt-4.1", StringComparison.CurrentCultureIgnoreCase):
+                return 32768;
+            case string s6 when s6.Contains("gpt-4o", StringComparison.CurrentCultureIgnoreCase):
+                return 16384;
+            case string s7 when s7.Contains("o4-mini", StringComparison.CurrentCultureIgnoreCase):
+                return 32768;
+            case string s8 when s8.Contains("doubao-1-5-pro-256k-250115", StringComparison.CurrentCultureIgnoreCase):
+                return 256000;
+            case string s9 when s9.Contains("o3-mini", StringComparison.CurrentCultureIgnoreCase):
+                return 32768;
+            case string s10 when s10.Contains("Qwen/Qwen3-235B-A22B", StringComparison.CurrentCultureIgnoreCase):
+                return null;
+            case string s11 when s11.Contains("grok-3", StringComparison.CurrentCultureIgnoreCase):
+                return 65536;
+            case string s12 when s12.Contains("qwen2.5-coder-3b-instruct", StringComparison.CurrentCultureIgnoreCase):
+                return 65535;
+            case string s13 when s13.Contains("qwen3-235b-a22b", StringComparison.CurrentCultureIgnoreCase):
+                return 16384;
+            case string s14 when s14.Contains("claude-sonnet-4-20250514", StringComparison.CurrentCultureIgnoreCase):
+                return 63999;
+            case string s15 when s15.Contains("gemini-2.5-pro", StringComparison.CurrentCultureIgnoreCase):
+            case string s16 when s16.Contains("gemini-2.5-flash", StringComparison.CurrentCultureIgnoreCase):
+            case string s17 when s17.Contains("Qwen3-32B", StringComparison.CurrentCultureIgnoreCase):
+            case string s18 when s18.Contains("glm-4.5", StringComparison.CurrentCultureIgnoreCase):
+            case string s19 when s19.Contains("zai-org/glm-4.5", StringComparison.CurrentCultureIgnoreCase):
+            case string s20 when s20.Contains("glm-4.5v", StringComparison.CurrentCultureIgnoreCase):
+            case string s21 when s21.Contains("deepseek-r1:32b-qwen-distill-fp16", StringComparison.CurrentCultureIgnoreCase):
+                return 32768;
+            default:
+                if (model.StartsWith("openai", StringComparison.CurrentCultureIgnoreCase))
+                {
+                    return 16384;
+                }
+                return 8000;
+        }
     }
 
     /// <summary>
